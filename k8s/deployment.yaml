@@ -1,0 +1,33 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: custom-webapp
+  labels:
+    app: custom-webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: custom-webapp
+  template:
+    metadata:
+      labels:
+        app: custom-webapp
+    spec:
+      containers:
+        - name: custom-webapp
+          image: YOUR_DOCKERHUB_USERNAME/custom-webapp:latest
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health.jsp
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health.jsp
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 15

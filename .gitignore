@@ -1,0 +1,9 @@
+﻿target/
+*.war
+*.jar
+*.class
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.secret
