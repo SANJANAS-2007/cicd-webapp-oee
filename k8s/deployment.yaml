@@ -1,4 +1,4 @@
-﻿apiVersion: apps/v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: custom-webapp
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: custom-webapp
-          image: YOUR_DOCKERHUB_USERNAME/custom-webapp:latest
+          image: sanjanasgowda27/custom-webapp:latest
           ports:
             - containerPort: 8080
           readinessProbe:
