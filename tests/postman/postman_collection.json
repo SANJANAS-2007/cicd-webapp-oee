@@ -1,4 +1,4 @@
-{
+﻿{
   "info": {
     "name": "Custom Web App Health Check",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -10,13 +10,28 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/health.jsp",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
+          "raw": "{{baseUrl}}/health.jsp",
+          "host": ["{{baseUrl}}"],
           "path": ["health.jsp"]
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Health status is ok', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.status).to.eql('ok');",
+              "});"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
